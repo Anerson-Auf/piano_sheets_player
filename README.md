@@ -1,6 +1,8 @@
 This project was created for Roblox.
 
+This version supports midi files.
+
 ## Usage
-`cargo run --release -- --fpath ./test.txt --temp 120`
+`cargo run --release -- -f michael.mid`
 or
-`./file.exe --fpath ./test.txt --temp 120`
+`./file.exe -f michael.mid`
