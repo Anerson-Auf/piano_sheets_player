@@ -5,17 +5,20 @@ use clap::Parser;
 pub struct KeyWithModifier {
     pub key: Key,
     pub needs_shift: bool,
+    pub needs_ctrl: bool,
 }
 
-#[derive(Debug)]
-pub enum ButtonType {
-    Single(KeyWithModifier),
-    Multiple(Vec<KeyWithModifier>),
-    Pause(u64),
+#[derive(Debug, Clone)]
+pub struct NoteEvent {
+    pub key: KeyWithModifier,
+    pub start_time_ms: u64,
+    pub duration_ms: u64,
+    pub midi_note: u8,
 }
+
 pub struct Song {
-    pub data: Vec<ButtonType>,
-    pub temp: u64,
+    pub events: Vec<NoteEvent>,
+    pub tempo_bpm: u64,
 }
 
 #[derive(Parser, Debug)]
@@ -23,7 +26,4 @@ pub struct Song {
 pub struct Arguments {
     #[arg(short, long)]
     pub fpath: String,
-
-    #[arg(short, long, default_value_t = 120)]
-    pub temp: u64,
 }

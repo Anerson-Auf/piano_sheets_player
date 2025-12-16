@@ -1,9 +1,11 @@
 [package]
 name = "ekw"
 version = "0.1.0"
-edition = "2024"
+edition = "2021"
 
 [dependencies]
-anyhow = "1.0.100"
-clap = { version = "4.5.53", features = ["derive"] }
-enigo = "0.6.1"
+anyhow = "1.0"
+clap = { version = "4.5", features = ["derive"] }
+device_query = "4.0.1"
+enigo = "0.2"
+midly = "0.5.3"
